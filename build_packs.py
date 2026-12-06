@@ -132,7 +132,6 @@ def _section(cfg: dict, key: str) -> dict:
 
 
 def _text_source(section: dict, key: str) -> str | None:
-    """Текст секции: из file (если задан) или из text. None, если секция выключена."""
     if not section.get("enabled", True):
         return None
     file_value = section.get("file")
@@ -379,15 +378,13 @@ def process_jar(jar_path: Path, pack_dir: Path, version: str, s: Settings,
                 continue
             target = pack_dir / name
 
-            # 1. keep: копируем как есть (имеет приоритет над shrink)
-            # 2. PNG шрифтов из bitmap-провайдеров (если включено)
+
             if matches_rule(name, s.keep) or name in font_refs:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(jar.read(name))
                 result.kept += 1
                 continue
 
-            # 3. shrink: PNG уменьшаем
             if name.endswith(".png") and matches_rule(name, s.shrink):
                 try:
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -398,7 +395,6 @@ def process_jar(jar_path: Path, pack_dir: Path, version: str, s: Settings,
                     log.debug(f"[{version}] shrink error for {name}: {e}")
                 continue
 
-            # 4. Всё остальное отбрасываем
             result.dropped += 1
 
 
