@@ -1,0 +1,179 @@
+INSTALLATION AND RUNNING mc-texturepack-creator
+===============================================
+
+Requirements: Python 3.10 or newer and an internet connection.
+RAR archives (optional): the external "rar" command-line tool (WinRAR or rar).
+
+
+OPTION 1. WINDOWS
+-----------------
+
+1. Download and install Python from https://www.python.org/downloads/
+   IMPORTANT: On the first screen of the installer, check the box
+   "Add python.exe to PATH".
+
+2. Extract the project folder, for example to C:\mc-texturepack-creator\
+
+3. Open the project folder in File Explorer and double-click start.bat.
+   On the first run the script creates the venv\ folder and installs the
+   libraries from requirements.txt. Then the text menu opens.
+
+4. Use the menu with the number keys and Enter. Type ? at any prompt to
+   open the help window for that question. Type < to go back.
+
+5. Generated archives appear in the output\ folder of each project
+   (my_projects\<name>\build\). Archived projects go to archives\.
+   Run logs are written to reports\.
+
+To run the program again later, double-click start.bat again.
+To run it from Command Prompt instead:
+
+       start.bat
+       start.bat -s
+
+If PowerShell blocks running scripts, run this command once:
+
+       Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+and try again.
+
+
+OPTION 2. LINUX (and macOS)
+---------------------------
+
+1. Install Python 3.10+ and the venv module.
+   Ubuntu / Debian:
+       sudo apt install python3 python3-venv
+   Fedora:
+       sudo dnf install python3
+   macOS (via Homebrew):
+       brew install python
+
+2. Extract the project and open a terminal in the project folder:
+
+       cd ~/mc-texturepack-creator
+
+3. Make the launcher executable (only needed once):
+
+       chmod +x start.sh
+
+4. Start the program:
+
+       ./start.sh
+
+   On the first run the script creates the venv/ folder and installs the
+   libraries from requirements.txt. Then the text menu opens.
+
+5. Generated archives appear in the output/ folder of each project
+   (my_projects/<name>/build/). Archived projects go to archives/.
+   Run logs are written to reports/.
+
+You do not need to activate the virtual environment by hand: start.sh
+always uses venv/bin/python.
+
+
+AUTOMATIC MODE (-s)
+-------------------
+
+The -s flag runs the program without the menu. It builds the projects
+listed in "auto_projects" in config/settings.json. If that list is empty,
+every project in my_projects/ is built.
+
+       ./start.sh -s          (Linux / macOS)
+       start.bat -s           (Windows)
+
+Use this to rebuild packs from a script or a scheduled task. Errors are
+written to the report and listed in the console; the program does not wait
+for input.
+
+
+FILES AND FOLDERS
+-----------------
+
+config/defaults.json   default values. Do not edit it from the menu.
+config/settings.json   settings changed in the Settings menu. Created on the
+                       first save. Keep it, it stores your personal paths.
+locales/en_US.yml      all interface texts. Your own translations can be put
+                       into the folder set in "locale_dir".
+my_projects/           one folder per project.
+texture_catalogs/      texture catalogs used for replacing textures.
+archives/              results of "Archive project".
+cache/                 downloaded client.jar files (checked by SHA-1).
+data/pack_formats.json pack_format table. Filled automatically.
+reports/               one log per run.
+
+Do not share cache/ or my_projects/ publicly: they can contain Mojang
+game files.
+
+
+TROUBLESHOOTING
+---------------
+
+"'python' is not recognized as an internal or external command" (Windows)
+    Python was not added to PATH. Reinstall Python and check
+    "Add python.exe to PATH". If python does not work, try "py" or "python3".
+
+"No module named 'requests'" (or yaml, PIL, pyzipper)
+    The virtual environment is missing or incomplete. Delete the venv/
+    (or venv\) folder and run start.sh or start.bat again.
+
+"ModuleNotFoundError: No module named 'core.xxx'" or "cannot import name"
+    A file of the program is missing or was copied incorrectly. Make sure
+    core/ and ui/ each contain an __init__.py file (it may be empty) and
+    all modules listed in the project structure are present.
+
+"Cannot start: ..." when the program opens
+    The message names the problem, for example a missing config/defaults.json.
+    Restore the file from the project archive.
+
+"Could not load the Mojang version list" or "Failed to GET ..."
+    Mojang servers cannot be reached. Check the internet connection, VPN and
+    proxy. Version checks are skipped in this case, but a build of a Default
+    project needs the download and will fail.
+
+"SHA-1 mismatch"
+    The downloaded client.jar did not match the official checksum. Delete the
+    file from cache/ and try again.
+
+"Encrypted zip needs the 'pyzipper' package"
+    Run start.sh or start.bat again so that requirements.txt is installed.
+
+"rar needs the 'rar' command-line tool in PATH"
+    Install WinRAR (Windows) or the rar package (Linux, for example
+    sudo apt install rar). Or choose zip or tar.gz in the project settings.
+
+"tar.gz cannot be password protected"
+    tar.gz has no encryption. Choose zip (with a password) or rar.
+
+"config/settings.json is damaged" in the notes at startup
+    The broken file was copied next to the original as settings.json.broken-<time>
+    and the defaults are used. Your settings must be entered again in the
+    Settings menu.
+
+"Locale file not found" or "locale file damaged"
+    Check "locale_dir" and "locale" in the Settings menu. The bundled
+    locales/en_US.yml is used as a fallback.
+
+"This project is damaged or has no project.json"
+    The project folder in my_projects/ is incomplete. Restore it from a backup
+    or delete it from the project menu.
+
+If the window closes immediately, start the program from a terminal
+(Command Prompt or PowerShell on Windows, any terminal on Linux) to see
+the error message.
+
+
+REPORT
+------
+
+Each run creates a reports/report_<date_time>.log file. It contains every
+step, warnings and errors. When reporting a bug, attach this file and say
+which option you chose in the menu.
+
+
+REMOVED FROM THE PREVIOUS VERSION
+---------------------------------
+
+prepare.bat and prepare.sh are no longer needed: start.bat and start.sh
+create the environment themselves. config.yml is replaced by config/defaults.json
+and config/settings.json. build_packs.py is replaced by general.py.

@@ -1,0 +1,14 @@
+{
+  "projects": ["mypack"],
+  "versions": ["1.20.1", "1.21.4", "26.3"],
+  "compress": false,
+  "size": 8,
+  "method": "box",
+  "exceptions": ["assets/minecraft/textures/entity/"],
+  "archive_format": "zip",
+  "password_env": null,
+  "on_license_conflict": "skip",
+  "replace_from": null,
+  "archive_project": false,
+  "output_name": "{project}_{version}"
+}

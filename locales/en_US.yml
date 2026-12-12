@@ -1,0 +1,265 @@
+notice:
+  title: "Notices"
+
+menu:
+  title: "MC TEXTUREPACK CREATOR"
+  prompt: "Select an option"
+  new_project: "New Project"
+  my_projects: "My Projects"
+  new_catalog: "New Texture Catalog"
+  catalogs: "Texture Catalogs"
+  settings: "Settings"
+  about: "About"
+  exit: "Exit"
+
+ui:
+  press_enter: "Press Enter to continue..."
+  help_hint: "(? = help)"
+  back_hint: "(< = back)"  
+  back: "Back"
+  skip: "Skip"
+  cancelled: "Cancelled."
+  undo: "Undo (cancel)"
+  pass: "Pass (continue at your own risk)"
+  decide: "Choose an option:"
+  yes: "Yes"
+  no: "No"
+
+error:
+  required: "This field is required."
+  bad_choice: "Enter a number from the list."
+  unexpected: "Unexpected error: {reason}. Details are in the report log."
+  io: "File system error at {path}: {reason}"
+  network: "Network error while reading {url}: {reason}"
+  sha1: "SHA-1 mismatch for {version}. Delete the cache file and try again."
+  version_not_found: "Version {version} is not in the Mojang manifest."
+  manifest_bad: "Mojang data for version {version} is incomplete."
+  version_format: "Version must look like 1.21.4 or 26.1."
+  version_unknown: "This is not an official release listed by Mojang."
+  offline_versions: "Could not load the Mojang version list. Version will not be checked."
+  material_relative: "The path must be absolute."
+  material_missing: "Material not found: {path}"
+  not_found: "Path not found."
+  int_range: "Enter a whole number in the allowed range."
+  pack_format: "pack_format must be a number."
+  relative_path: "Use a path relative to the material root. No leading slash, no '..'."
+  archive_type: "Use a .zip, .jar or .tar.gz archive."
+  icon_type: "Icon must be a .png or .svg file."
+  reserved_file: "This file name is reserved."
+  name_chars: "Use Latin letters, digits, '_' or '-'. Start with a letter, max 48 characters."
+  name_reserved: "This name is reserved by Windows."
+  project_exists: "Project {name} already exists."
+  project_broken: "Project {name} is damaged or has no project.json."
+  catalog_exists: "Catalog {name} already exists."
+  catalog_broken: "Catalog {name} is damaged or has no catalog.json."
+  no_catalogs: "There are no texture catalogs yet. Create one first."
+  unsupported_source: "Unsupported source (folder, zip, jar or tar.gz expected): {path}"
+  corrupt_archive: "The archive is damaged: {path}"
+  bad_format: "Unknown archive format: {fmt}"
+  tar_password: "tar.gz cannot be password protected. Choose zip or rar."
+  pyzipper_missing: "Encrypted zip needs the 'pyzipper' package. Reinstall requirements."
+  rar_missing: "RAR needs the 'rar' command-line tool in PATH (WinRAR or rar)."
+  rar_failed: "rar exited with code {code}."
+  password_mismatch: "Passwords do not match."
+  defaults_missing: "config/defaults.json is missing or damaged: {path}"
+
+help:
+  window_title: "Help"
+  icon: "Pack icon shown in the game list. Minecraft reads pack.png only. Leave empty to keep the current icon."   # replace the existing help.icon line
+  project_name: "Project name is used as the folder name and as a key. Use Latin letters, digits, '_' or '-'. Spaces and Cyrillic are not allowed."
+  material: "Default downloads the official Minecraft client.jar for a version and uses it as the source. Custom uses an archive or folder you point to on disk."
+  material_path: "Absolute path to a .zip, .jar, .tar.gz or a folder that contains the textures. The LICENSE.txt inside it is checked against your license."
+  version: "The official Minecraft release used as the source. The list below shows pack_format values already known to the program. pack_format tells the game which resource pack version the pack targets."
+  description: "Shown in the pack selection screen in the game (pack.mcmeta, pack.description)."
+  authors: "Author or authors of the pack, written into pack.mcmeta."
+  license: "License of your own work. CC0 and MIT allow almost anything. SA means derivatives must use the same license. NC means non-commercial. ND means no modified copies. ARR means all rights reserved. NONE means you have not decided yet. CUSTOM means you will write your own license text."
+  compress: "Yes shrinks all textures to a square of the size you set. No keeps the textures as they are."
+  compress_to: "One number used for both width and height. Textures become N x N pixels. 1 gives a single colour per texture."
+  method: "How pixels are combined when shrinking. box averages all pixels and is the best choice for small sizes."
+  exceptions: "Paths that are copied untouched. Enter a file path or a folder path ending with '/'. Paths are relative to the material root. Empty line finishes."
+  pack_format: "Numeric pack_format for pack.mcmeta. Pick a value from the list shown above when in doubt."
+  my_projects: "Pick a project to extract, replace textures in it, archive it, change its settings or delete it."
+  extract_texts: "Choose how to fill this text file: keep the current one, use the built-in template, type new text, load it from a file, or skip."
+  extra_files: "Extra files copied to the root of the archive (for example credits.txt). Leave empty to finish."
+  archive_format: "zip is the most compatible. rar needs the external rar tool. tar.gz cannot be password protected."
+  encrypt: "Protect the archive with a password. Supported for zip (AES) and rar. Not supported for tar.gz."
+  password: "The password is not saved anywhere. You will need it to open the archive."
+  replace: "Replace textures that have the same relative path in the material. Source can be an archive on disk or a texture catalog."
+  delete: "Deletes the project folder and everything in it. Type the project name to confirm."
+  catalog_name: "Catalog name. Same rules as project names."
+  catalog_mode: "Empty: you add textures manually. Blacklist: all textures from the material except the listed ones. Whitelist: only the listed textures."
+  catalogs: "A texture catalog is a stored set of textures used to replace textures in projects."
+  setting.locale_dir: "Folder with localization files, relative to the program folder. Put your own .yml files here."
+  setting.locale: "Localization file name without .yml, for example en_US."
+  setting.projects_dir: "Where projects are stored."
+  setting.archives_dir: "Where Archive project results are written."
+  setting.catalogs_dir: "Where texture catalogs are stored."
+  setting.cache_dir: "Where downloaded client.jar files are cached."
+  setting.reports_dir: "Where run logs are written."
+  setting.mojang_manifest_url: "Mojang version manifest URL. Change only if Mojang moves it."
+  setting.network_timeout_s: "Timeout for one network request, in seconds."
+  setting.network_retries: "How many times a failed request is retried."
+  setting.defaults_author: "Default author for new projects."
+  setting.defaults_license: "Default license for new projects."
+  setting.defaults_archive_format: "Default archive format."
+  setting.defaults_size: "Default compression size for new projects."
+  setting.defaults_method: "Default resampling method."
+  setting.auto_projects: "Project names built by start.sh -s. Empty means all projects."
+
+prompt:
+  project_name: "Project name"
+  current_items: "Current: {items}"  
+  keep_items: "Keep the current list of paths?"
+  material: "Material source"
+  material_path: "Absolute path to archive or folder"
+  version: "Minecraft version"
+  version_hint: "Known pack_format values (from the table):"
+  pack_hint: "Known pack_format values (from the table):"
+  description: "Pack description"
+  authors: "Author(s)"
+  license: "License"
+  compress: "Compress textures?"
+  compress_to: "Compress to N x N pixels"
+  method: "Resampling method"
+  pack_format: "pack_format"
+  items_hint: "Paths that stay untouched. Folders end with '/'. Empty line to finish."
+  path_item: "Path"
+  action: "Action"
+  replace_source: "Replace textures from"
+  archive_path: "Path to archive (.zip, .jar, .tar.gz)"
+  archive_format: "Archive format"
+  encrypt: "Encrypt with a password?"
+  password: "Password"
+  password_repeat: "Repeat password"
+  type_name_to_delete: "Type the project name '{name}' to delete it"
+  text_source: "{file}: choose the source"
+  type_text: "Type the new text for {file}, finish with a line containing only a dot"
+  path_to_file: "Path to text file"
+  icon: "Icon path (.png or .svg)"
+  add_file: "File to add to the archive root"
+  catalog_name: "Catalog name"
+  catalog_mode: "Catalog mode"
+  setting_value: "New value for {key}"
+
+material:
+  default: "Default (official Mojang release)"
+  custom: "Custom (archive or folder on disk)"
+
+license:
+  missing_title: "License file not found"
+  missing_text: "LICENSE.txt was not found in the selected material. Using this material may be a copyright violation."
+  incompatible_title: "License conflict"
+  incompatible_text: "Your selected license is incompatible with the material license. Continue at your own risk."
+  reason:
+    unknown: "The material license could not be recognized."
+    arr: "The material is All Rights Reserved and cannot be redistributed or modified."
+    nd: "The material is No Derivatives. A modified pack is not allowed."
+    nc: "The material is NonCommercial. Your license must also be NonCommercial."
+    sa: "The material is ShareAlike. Your license must also be ShareAlike."
+
+template:
+  license: |
+    Pack: {name}
+    Authors: {authors}
+    License: {license}
+
+    Minecraft assets belong to Mojang Studios. Use of Mojang assets is subject to Mojang rules.
+  readme: |
+    # {name}
+
+    {description}
+
+    Generated with mc-texturepack-creator.
+
+project:
+  new_title: "New Project"
+  created: "Project {name} created."
+  cancelled: "Project was not created."
+  deleted: "Project {name} deleted."
+  menu_title: "Project: {name}"
+  extract: "Extract (build pack with generated files)"
+  replace: "Replace textures"
+  archive: "Archive project"
+  settings: "Settings"
+  delete: "Delete"
+  extracted: "Pack written to: {path}"
+  archived: "Project archived to: {path}"
+  stats: "Kept: {kept}, shrunk: {shrunk}, dropped: {dropped}, pack_format: {fmt} (source: {source})"
+  replace_done: "Replaced {matched} texture(s). Skipped {skipped} that do not exist in the material."
+  catalog_applied: "Applied {applied} texture(s) from the catalog."
+  saved: "Project settings saved."
+
+projects:
+  title: "My Projects"
+  empty: "No projects yet. Create one with New Project."
+  pick: "Select a project"
+
+extract:
+  title: "Extract: {name}"
+  edit_pack_fields: "Edit pack.mcmeta fields (pack_format, description, authors) now?"
+  keep: "Keep current file"
+  cancelled: "Extraction cancelled. Nothing was built."
+  use_template: "Use template text"
+  type_text: "Type new text"
+  load_file: "Load text from file"
+  icon_svg_warning: "Minecraft reads pack.png only. The SVG is copied for reference."
+  file_added: "Added {file} to the archive root."
+  building: "Building pack..."
+
+replace:
+  from_disk: "Archive on disk"
+  from_catalog: "Texture catalog"
+
+catalogs:
+  title: "Texture Catalogs"
+  empty: "No texture catalogs yet. Create one with New Texture Catalog."
+  pick: "Select a catalog"
+  actions: "Catalog {name}"
+  view: "View"
+  delete: "Delete"
+  created: "Catalog {name} created."
+  deleted: "Catalog {name} deleted."
+  confirm_delete: "Delete catalog {name}?"
+  info_mode: "Mode"
+  info_files: "Texture files"
+  info_items: "Listed paths"
+
+catalog:
+  new_title: "New Texture Catalog"
+  mode_empty: "Empty (add textures manually later)"
+  mode_blacklist: "Blacklist (all material textures except listed)"
+  mode_whitelist: "Whitelist (only listed material textures)"
+  copied: "Copied {count} texture file(s)."
+
+settings:
+  title: "Settings"
+  pick: "Select a setting to change"
+  rebuild: "Rebuild pack_format table from all release client.jar files"
+  rebuild_confirm: "This downloads every release client.jar. Continue?"
+  saved: "Settings saved to config/settings.json."
+  rebuilt: "pack_format recorded for {count} version(s)."
+
+about:
+  title: "About"
+  text: |
+    Contact: blackgeyer@tuta.io
+
+    mc-texturepack-creator is distributed under the MIT License.
+    See LICENSE.txt for the full text.
+
+    Copyright (c) 2026 blackgeyer
+
+auto:
+  nothing: "Nothing to build: no projects found."
+  config_error: "Auto mode stopped: {reason}"
+  plan_title: "Dry run. Planned builds (nothing is written):"
+  start: "Building {title}..."
+  license_pass: "{title}: license conflict ignored (on_license_conflict = pass)."
+  replaced: "{title}: replaced {matched} texture(s), skipped {skipped}."
+  archived: "Project archived: {path}"
+  archive_failed: "Could not archive project {name}. See the report log."
+  report: "JSON report: {path}"
+  report_failed: "JSON report could not be written (see reports/)."
+  summary: "Done. OK: {ok}, skipped: {skipped}, failed: {failed}."
+  password_missing: "Environment variable {env} is empty or not set."
+  bad_value: "Invalid value in auto settings: {key}."
