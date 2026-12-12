@@ -31,24 +31,7 @@ Requires Python 3.10 or newer and an internet connection. RAR support needs the 
 * **Outputs:** Built packs go to `my_projects/<name>/build/`. Archived projects go to `archives/`. Logs go to `reports/`.
 * **Configuration:** Defaults are in `config/defaults.json`. Use the Settings menu to change them. Hand editing `settings.json` is possible but not necessary.
 
-### Automatic mode examples
-
-```bash
-./start.sh -s --dry-run                                   # show the plan, build nothing
-./start.sh -s -p mypack -v 1.20.1,1.21.4,26.3 --size 8    # three versions, compressed to 8x8
-./start.sh -s -p mypack --no-compress --archive tar.gz    # no compression, tar.gz
-MCTC_PASS='secret' ./start.sh -s -p mypack --password-env MCTC_PASS
-```
-
 Exit codes: `0` all builds succeeded (skipped license conflicts are not errors), `1` at least one build failed or nothing was found, `2` configuration error.
-
-## Known issues
-
-* Packs for some Minecraft versions may show a "incompatible pack" warning or have unreadable GUI elements, because GUI textures are often reduced. Check the result in the game for each version you publish.
-* If a version has no `pack_format` in its jar and no entry in the table, the value 0 is written and a warning is shown. Use Settings → Rebuild pack_format table to fill the table.
-* tar.gz cannot be password protected. Use zip or rar for that.
-* rar passes the password as a command-line argument to the external tool, so it may be visible to other processes while the tool runs.
-* The Mojang manifest is loaded again for each version in automatic mode. This is slower than necessary.
 
 ## Legal note
 
@@ -89,24 +72,7 @@ Default projects include unmodified Mojang assets (for example entity and font t
 * **Результаты:** Собранные паки лежат в `my_projects/<имя>/build/`. Архивированные проекты — в `archives/`. Логи — в `reports/`.
 * **Настройка:** Значения по умолчанию в `config/defaults.json`. Меняйте их через меню Settings. Ручное редактирование `settings.json` возможно, но не обязательно.
 
-### Примеры автоматического режима
-
-```bash
-./start.sh -s --dry-run                                   # показать план, ничего не собирать
-./start.sh -s -p mypack -v 1.20.1,1.21.4,26.3 --size 8    # три версии, сжатие до 8x8
-./start.sh -s -p mypack --no-compress --archive tar.gz    # без сжатия, tar.gz
-MCTC_PASS='secret' ./start.sh -s -p mypack --password-env MCTC_PASS
-```
-
 Коды возврата: `0` все сборки успешны (пропущенные из-за конфликта лицензии не считаются ошибкой), `1` есть ошибки или нечего собирать, `2` ошибка настроек.
-
-## Известные проблемы
-
-* Паки для некоторых версий Minecraft могут показывать предупреждение о несовместимости или содержать нечитаемые элементы интерфейса, так как GUI-текстуры часто уменьшаются. Проверяйте результат в игре для каждой версии, которую публикуете.
-* Если у версии нет `pack_format` в jar и записи в таблице, записывается значение 0 и показывается предупреждение. Заполните таблицу через Settings → Rebuild pack_format table.
-* tar.gz нельзя защитить паролем. Для этого используйте zip или rar.
-* rar передаёт пароль внешней программе аргументом командной строки, поэтому он может быть виден другим процессам во время работы.
-* В автоматическом режиме манифест Mojang загружается заново для каждой версии. Это медленнее, чем могло бы быть.
 
 ## Правовое примечание
 
